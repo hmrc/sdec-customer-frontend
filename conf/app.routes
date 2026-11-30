@@ -12,6 +12,8 @@ GET         /thread/:threadId               uk.gov.hmrc.sdeccustomerfrontend.con
 GET         /reply-options                  uk.gov.hmrc.sdeccustomerfrontend.controllers.ReplyOptionsController.onPageLoad()
 POST        /reply-options                  uk.gov.hmrc.sdeccustomerfrontend.controllers.ReplyOptionsController.onSubmit()
 
+GET         /reply-sent                     uk.gov.hmrc.sdeccustomerfrontend.controllers.ReplySentConfirmationController.onPageLoad()
+
 GET         /unauthorised                   uk.gov.hmrc.sdeccustomerfrontend.controllers.UnauthorisedController.onPageLoad()
 
 GET         /development-in-progress        uk.gov.hmrc.sdeccustomerfrontend.controllers.DevelopmentInProgressController.onPageLoad()
