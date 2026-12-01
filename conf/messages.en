@@ -44,6 +44,16 @@ label.you_must_provide_the_following_by_ = You must provide the following by {0}
 label.if_you_cannot_provide_any_or_all_of_the_files_requested_ = If you cannot provide any or all of the file(s) requested, press Reply and select the option which applies to you.
 label.attachments = Attachments
 
+label.message_must_be_500_characters_or_less = The message must be 500 characters or less.
+label.enter_a_message = Enter a message
+label.explain_why_you_cant_send_any_files_ = Explain why you can’t send any file(s) so HMRC can further help you with the request
+label.tell_us_why_you_cannot_provide_the_files = Tell us why you can’t provide the files HMRC has asked for
+label.hmrc_will_not_tolerate_rude_abusive_or_threatening_language = HMRC will not tolerate rude, abusive, or threatening language
+label.step_2_of_3 = Step 2 of 3
+label.hmrc_asked_for_the_following_files = HMRC asked for the following file(s):
+label.proof_of_address = Proof of address
+label.completed_lamp_tax_form = Completed lamp tax form
+
 label.reply_to_hmrc = Reply to HMRC
 label.can_you_provide_all_the_info_hmrc_has_requested = Can you provide the information HMRC has requested?
 label.select_an_option_dont_worry_if_you_cant_ = Select an option. Don’t worry if you cannot provide all the information HMRC has asked for. You can tell us about what you’re providing and if you can’t add something.
