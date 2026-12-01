@@ -9,6 +9,11 @@ POST        /thread-reference               uk.gov.hmrc.sdeccustomerfrontend.con
 
 GET         /thread/:threadId               uk.gov.hmrc.sdeccustomerfrontend.controllers.ThreadViewController.onPageLoad(threadId: String)
 
+GET         /reply-options                  uk.gov.hmrc.sdeccustomerfrontend.controllers.ReplyOptionsController.onPageLoad()
+POST        /reply-options                  uk.gov.hmrc.sdeccustomerfrontend.controllers.ReplyOptionsController.onSubmit()
+
+GET         /reply-sent                     uk.gov.hmrc.sdeccustomerfrontend.controllers.ReplySentConfirmationController.onPageLoad()
+
 GET         /check-answers                  uk.gov.hmrc.sdeccustomerfrontend.controllers.CheckYourAnswersController.onPageLoad()
 POST        /check-answers                  uk.gov.hmrc.sdeccustomerfrontend.controllers.CheckYourAnswersController.onSubmit()
 

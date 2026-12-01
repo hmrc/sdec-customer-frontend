@@ -21,10 +21,12 @@ package object govuk {
   object all
       extends ImplicitConversions
       with ButtonFluency
+      with HintFluency
       with ErrorSummaryFluency
       with InputFluency
       with LabelFluency
       with FieldsetFluency
       with SummaryListFluency
       with CheckboxFluency
+      with RadiosFluency
 }
