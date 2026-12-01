@@ -36,7 +36,7 @@ class CannotProvideInformationFormProvider @Inject() extends Mappings {
               firstError(
                 maxLength(
                   MaximumLength,
-                  "label.reason_must_be_500_characters_or_less"
+                  "label.message_must_be_500_characters_or_less"
                 )
               )
             )

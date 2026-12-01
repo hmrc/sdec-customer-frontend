@@ -72,9 +72,8 @@
         name = "message",
         value = form("message").value,
         maxLength = Some(500),
-        label = Label(
-          classes = "govuk-label"
-        ),
+        attributes = Map("maxlength" -> "500"),
+        label = Label(classes = "govuk-label"),
         errorMessage = form("message").error.map { error =>
           ErrorMessage(
             content = Text(messages(error.message))

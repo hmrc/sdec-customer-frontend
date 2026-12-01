@@ -58,7 +58,7 @@ class CannotProvideInformationViewSpec extends ViewSpecBase with Matchers with G
 
       paragraphs
         .get(0)
-        .text() mustBe "Explain why you cant send any file(s) so HMRC can further help you with the request"
+        .text() mustBe "Explain why you can’t send any file(s) so HMRC can further help you with the request"
     }
 
     "display the files requested banner" in {
@@ -75,6 +75,12 @@ class CannotProvideInformationViewSpec extends ViewSpecBase with Matchers with G
 
       files.get(0).text() mustBe "Proof of address"
       files.get(1).text() mustBe "Completed lamp tax form"
+    }
+
+    "limit the message textarea to 500 characters" in {
+      val textarea = view.select("textarea[name=message]")
+
+      textarea.attr("maxlength") mustBe "500"
     }
 
     "display the message field" in {

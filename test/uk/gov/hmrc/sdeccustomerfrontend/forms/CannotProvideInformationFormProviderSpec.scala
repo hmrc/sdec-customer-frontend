@@ -40,7 +40,7 @@ class CannotProvideInformationFormProviderSpec
   private val overMaxLengthMessage = "a" * 501
 
   private val requiredErrorMessage  = "Enter a message"
-  private val maxLengthErrorMessage = "Reason must be 500 characters or less"
+  private val maxLengthErrorMessage = "The message must be 500 characters or less."
 
   private lazy val messages: Messages = inject[MessagesApi].preferred(Seq(Lang.defaultLang))
 
