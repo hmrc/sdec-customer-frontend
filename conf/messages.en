@@ -53,3 +53,23 @@ label.step_2_of_3 = Step 2 of 3
 label.hmrc_asked_for_the_following_files = HMRC asked for the following file(s):
 label.proof_of_address = Proof of address
 label.completed_lamp_tax_form = Completed lamp tax form
+
+label.reply_to_hmrc = Reply to HMRC
+label.can_you_provide_all_the_info_hmrc_has_requested = Can you provide the information HMRC has requested?
+label.select_an_option_dont_worry_if_you_cant_ = Select an option. Don’t worry if you cannot provide all the information HMRC has asked for. You can tell us about what you’re providing and if you can’t add something.
+
+label.yes_i_can_provide_all_the_information = Yes, I can provide all the information
+label.no_i_can_only_provide_some_of_the_information = No, I can only provide some of the information
+label.no_i_cannot_provide_any_of_the_information = No, I cannot provide any of the information
+
+label.select_an_option_to_reply = Select an option to reply
+
+
+label.reply_sent = Reply sent
+label.what_happens_next = What happens next
+label.you_have_been_sent_a_confirmation_email = You have been sent a confirmation email.
+label.your_reply_has_been_sent_to_hmrc_ = Your reply has been sent to HMRC - we will review your reply and will message to advise you of any next steps.
+label.you_can_view_your_reply = You can view your reply
+label.in_the_thread = in the thread.
+label.what_did_you_think_of_this_service = What did you think of this service?
+label.takes_30_seconds = (takes 30 seconds)
