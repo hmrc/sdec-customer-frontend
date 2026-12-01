@@ -32,7 +32,7 @@ class CannotProvideInformationViewSpec extends ViewSpecBase with Matchers with G
   private lazy val page: CannotProvideInformationView = inject[CannotProvideInformationView]
   private lazy val view: Document = Jsoup.parse(page(formProvider(), NormalMode)(request, messages).toString())
 
-  private val pageTitle = "Tell us why you can't provide the files HMRC has asked for"
+  private val pageTitle = "Tell us why you can’t provide the files HMRC has asked for"
 
   "CannotProvideInformationView" must {
 

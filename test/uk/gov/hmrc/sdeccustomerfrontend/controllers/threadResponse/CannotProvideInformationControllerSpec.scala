@@ -16,71 +16,25 @@
 
 package uk.gov.hmrc.sdeccustomerfrontend.controllers.threadResponse
 
-import org.scalatest.matchers.must.Matchers.mustBe
-import org.scalatest.matchers.should.Matchers
-import org.scalatest.wordspec.AnyWordSpec
-import org.scalatestplus.play.guice.GuiceOneAppPerSuite
-import play.api.mvc.*
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
-import uk.gov.hmrc.auth.core.{ConfidenceLevel, Enrolments}
-import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
+import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.routes
 import uk.gov.hmrc.sdeccustomerfrontend.forms.CannotProvideInformationFormProvider
 import uk.gov.hmrc.sdeccustomerfrontend.models.*
-import uk.gov.hmrc.sdeccustomerfrontend.models.requests.ExternalUserRequest
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.threadResponse.CannotProvideInformationView
 
-import scala.concurrent.{ExecutionContext, Future}
+import scala.concurrent.ExecutionContext
 
-class CannotProvideInformationControllerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite {
+class CannotProvideInformationControllerSpec extends ControllerSpecBase {
 
-  given ExecutionContext = scala.concurrent.ExecutionContext.global
-
-  private val fakeIdentifyExternalUser = new IdentifyExternalUser {
-
-    override def parser: BodyParser[AnyContent] = stubBodyParser()
-
-    override protected def executionContext: ExecutionContext = summon[ExecutionContext]
-
-    override def invokeBlock[A](
-      request: Request[A],
-      block:   ExternalUserRequest[A] => Future[Result]
-    ): Future[Result] = {
-
-      val fakeUser = ExternalUser(
-        id = CustomerIdentifier(
-          IdentityProvider.GovernmentGateway,
-          "test-user"
-        ),
-        name = None,
-        email = None,
-        nino = None,
-        enrolments = Enrolments(Set.empty),
-        affinityGroup = None,
-        confidenceLevel = ConfidenceLevel.L50
-      )
-
-      block(
-        ExternalUserRequest(
-          request,
-          fakeUser
-        )
-      )
-    }
-  }
-
-  private val controllerComponents = stubMessagesControllerComponents()
-
-  private val view = app.injector.instanceOf[CannotProvideInformationView]
-
-  private val controller =
+  private lazy val controller =
     new CannotProvideInformationController(
-      controllerComponents,
+      messagesControllerComponents,
       fakeIdentifyExternalUser,
-      new CannotProvideInformationFormProvider(),
-      view
-    )
+      inject[CannotProvideInformationFormProvider],
+      inject[CannotProvideInformationView]
+    )(using inject[ExecutionContext])
 
   "onPageLoad" should {
     "return 200" in {

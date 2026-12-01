@@ -31,8 +31,6 @@
 @(pageTitle: String, showBackLink: Boolean = true, timeout: Boolean = true)(contentBlock: Html)(implicit rh: RequestHeader, messages: Messages)
 
 @content = {
-  <link rel="stylesheet" href="@controllers.routes.Assets.versioned("stylesheets/application.css")" type="text/css">
-
   @contentBlock
   @hmrcReportTechnicalIssueHelper()
 }
