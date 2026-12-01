@@ -56,7 +56,7 @@ class CannotProvideInformationController @Inject() (
         .bindFromRequest()
         .fold(
           formWithErrors => BadRequest(view(formWithErrors, mode)),
-          _ => Redirect(routes.DevelopmentInProgressController.onPageLoad())
+          _ => Redirect(routes.CheckYourAnswersController.onPageLoad())
         )
     }
 }

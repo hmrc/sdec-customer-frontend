@@ -68,7 +68,7 @@ class CannotProvideInformationControllerSpec extends ControllerSpecBase {
       status(result) mustBe BAD_REQUEST
     }
 
-    "redirect to Development In Progress when the form is valid" in {
+    "redirect to Check Your Answers page when the form is valid" in {
 
       val request = FakeRequest(POST, "/cannot-provide-information")
         .withFormUrlEncodedBody("message" -> "I cannot provide the requested files.")
@@ -78,7 +78,7 @@ class CannotProvideInformationControllerSpec extends ControllerSpecBase {
       status(result) mustBe SEE_OTHER
 
       redirectLocation(result) mustBe Some(
-        routes.DevelopmentInProgressController
+        routes.CheckYourAnswersController
           .onPageLoad()
           .url
       )
