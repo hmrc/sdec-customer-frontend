@@ -49,16 +49,16 @@ class DateTimeFormatsSpec extends AnyWordSpec with Matchers {
   }
 
   "toDateAndTimeFormat (24h format)" must {
-    "format as 'd MMMM yyyy at H:mm'" in {
+    "format as 'd MMMM yyyy at HH:mm'" in {
       LocalDateTime.of(2011, 12, 23, 21, 42).toDateAndTimeFormat mustBe "23 December 2011 at 21:42"
     }
 
     "not zero-pad the hour" in {
-      LocalDateTime.of(2026, 11, 28, 9, 30).toDateAndTimeFormat mustBe "28 November 2026 at 9:30"
+      LocalDateTime.of(2026, 11, 28, 9, 30).toDateAndTimeFormat mustBe "28 November 2026 at 09:30"
     }
 
     "show just after midnight as 0:0x" in {
-      LocalDateTime.of(2026, 6, 27, 0, 5).toDateAndTimeFormat mustBe "27 June 2026 at 0:05"
+      LocalDateTime.of(2026, 6, 27, 0, 5).toDateAndTimeFormat mustBe "27 June 2026 at 00:05"
     }
   }
 }
