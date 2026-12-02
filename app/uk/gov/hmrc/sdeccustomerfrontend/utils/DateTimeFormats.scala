@@ -32,7 +32,7 @@ object DateTimeFormats {
 
   // 3 December 2011 at 21:42
   private val dateAndTimeFormatter: DateTimeFormatter =
-    DateTimeFormatter.ofPattern("d MMMM yyyy 'at' H:mm", Locale.UK)
+    DateTimeFormatter.ofPattern("d MMMM yyyy 'at' HH:mm", Locale.UK)
 
   extension (localDate: LocalDate) {
     def toDateFormat: String = localDate.format(dateFormatter)
