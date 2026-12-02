@@ -50,7 +50,7 @@ class CannotProvideInformationViewSpec extends ViewSpecBase with Matchers with G
     "have the correct caption" in {
       val captions = view.getElementsByClass("govuk-caption-l")
       captions.size() mustBe 1
-      captions.first().text() mustBe "Step 2 of 3"
+      captions.first().text() mustBe "Step 1 of 2"
     }
 
     "have the explanatory paragraph" in {
