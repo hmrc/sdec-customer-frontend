@@ -49,7 +49,7 @@ label.enter_a_message = Enter a message
 label.explain_why_you_cant_send_any_files_ = Explain why you can’t send any file(s) so HMRC can further help you with the request
 label.tell_us_why_you_cannot_provide_the_files = Tell us why you can’t provide the files HMRC has asked for
 label.hmrc_will_not_tolerate_rude_abusive_or_threatening_language = HMRC will not tolerate rude, abusive, or threatening language
-label.step_2_of_3 = Step 2 of 3
+label.step_1_of_2 = Step 1 of 2
 label.hmrc_asked_for_the_following_files = HMRC asked for the following file(s):
 label.proof_of_address = Proof of address
 label.completed_lamp_tax_form = Completed lamp tax form
@@ -73,3 +73,25 @@ label.you_can_view_your_reply = You can view your reply
 label.in_the_thread = in the thread.
 label.what_did_you_think_of_this_service = What did you think of this service?
 label.takes_30_seconds = (takes 30 seconds)
+
+
+
+label.check_your_answers = Check your answers
+label.use_this_section_to_make_any_changes_to_your_reply_before_sending_it = Use this section to make any changes to your reply before sending it.
+label.step_2_of_2 = Step 2 of 2
+
+label.reply_details = Reply details
+label.files_provided = File(s) provided
+label.supporting_files = Supporting file(s)
+label.change = Change
+label.your_message_to_hmrc = Your message to HMRC
+
+label.declaration = Declaration
+label.by_sending_this_reply_you_confirm_that_the_information_you_have_given_ = By sending this reply, you confirm that the information you have given is complete and correct to the best of your knowledge and belief.
+label.if_you_make_a_false_statement_then_you_may = If you make a false statement then you may:
+label.commit_a_criminal_offence_and_be_at_risk_of_prosecution = commit a criminal offence and be at risk of prosecution
+label.need_to_pay_a_financial_penalty = need to pay a financial penalty
+label.have_to_pay_back_money_to_which_you_are_not_entitled = have to pay back money to which you are not entitled
+label.i_agree_the_information_i_have_sent_is_complete_and_correct_ = I agree the information I have sent is complete and correct to the best of my knowledge and belief.
+label.send_reply = Send reply
+label.select_yes_to_make_your_declaration = Select yes to make your declaration

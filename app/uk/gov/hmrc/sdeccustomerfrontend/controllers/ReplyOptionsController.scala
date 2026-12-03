@@ -60,14 +60,13 @@ class ReplyOptionsController @Inject() (
             Future.successful(
               BadRequest(replyOptionsView(formWithErrors))
             ),
-          // TODO: replace with correct destinations once pages are created
           replyOptionsForm =>
             replyOptionsForm.options match {
               case ReplyOptions.All | ReplyOptions.Partial =>
+                // TODO: replace with correct destinations once pages are created
                 Future.successful(Redirect(routes.DevelopmentInProgressController.onPageLoad()))
-              // TODO - This will route to no files screen (SDEC-1456)
               case ReplyOptions.Nothing =>
-                Future.successful(Redirect(routes.DevelopmentInProgressController.onPageLoad()))
+                Future.successful(Redirect(threadResponse.routes.CannotProvideInformationController.onPageLoad()))
             }
         )
     }

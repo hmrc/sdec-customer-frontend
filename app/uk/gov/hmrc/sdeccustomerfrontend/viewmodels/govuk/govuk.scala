@@ -23,8 +23,10 @@ package object govuk {
       with ButtonFluency
       with HintFluency
       with ErrorSummaryFluency
-      with FieldsetFluency
       with InputFluency
       with LabelFluency
+      with FieldsetFluency
+      with SummaryListFluency
+      with CheckboxFluency
       with RadiosFluency
 }
