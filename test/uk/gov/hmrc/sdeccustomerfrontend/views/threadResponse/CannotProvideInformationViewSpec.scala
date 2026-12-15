@@ -96,6 +96,15 @@ class CannotProvideInformationViewSpec extends ViewSpecBase with Matchers with G
       warning.text() must include("HMRC will not tolerate rude, abusive, or threatening language")
     }
 
+    "have a visually hidden label for the message field" in {
+      val label = view.select("label[for=message]")
+
+      label.size() mustBe 1
+      label.text() mustBe "Enter a message"
+      label.hasClass("govuk-label") mustBe true
+      label.hasClass("govuk-visually-hidden") mustBe true
+    }
+
     "display the Continue button" in {
       val buttons: Elements = view.getElementsByClass("govuk-button")
 
