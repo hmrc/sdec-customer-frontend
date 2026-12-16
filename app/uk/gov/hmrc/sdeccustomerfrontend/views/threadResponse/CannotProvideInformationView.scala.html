@@ -73,7 +73,7 @@
         value = form("message").value,
         maxLength = Some(500),
         attributes = Map("maxlength" -> "500"),
-        label = Label(classes = "govuk-label"),
+        label = LabelViewModel(messages("label.enter_a_message")).withCssClass("govuk-visually-hidden"),
         errorMessage = form("message").error.map { error =>
           ErrorMessage(
             content = Text(messages(error.message))
