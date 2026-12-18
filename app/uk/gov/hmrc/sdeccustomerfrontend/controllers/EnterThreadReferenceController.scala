@@ -20,6 +20,7 @@ import play.api.Logging
 import play.api.data.Form
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
+import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.forms.ThreadReferenceFormProvider
@@ -38,7 +39,7 @@ class EnterThreadReferenceController @Inject() (
   threadReferenceFormProvider: ThreadReferenceFormProvider,
   threadAccessService:         ThreadAccessServiceAlgebra,
   enterThreadReferenceView:    EnterThreadReferenceView
-)(using ec: ExecutionContext)
+)(using hc: HeaderCarrier, ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {

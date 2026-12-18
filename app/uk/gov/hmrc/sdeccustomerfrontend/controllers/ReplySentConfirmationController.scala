@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdeccustomerfrontend.controllers
 import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
+import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ReplySentConfirmationView
@@ -29,7 +30,7 @@ class ReplySentConfirmationController @Inject() (
   val controllerComponents:  MessagesControllerComponents,
   identifyExternalUser:      IdentifyExternalUser,
   replySentConfirmationView: ReplySentConfirmationView
-) extends FrontendBaseController
+)(using hc: HeaderCarrier) extends FrontendBaseController
     with I18nSupport
     with Logging {
 

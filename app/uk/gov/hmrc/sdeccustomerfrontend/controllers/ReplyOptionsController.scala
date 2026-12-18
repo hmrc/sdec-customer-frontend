@@ -21,6 +21,7 @@ import play.api.data.Form
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import play.api.mvc.MessagesControllerComponents
+import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.forms.ReplyOptionsFormProvider
@@ -36,7 +37,7 @@ class ReplyOptionsController @Inject() (
   identifyExternalUser:     IdentifyExternalUser,
   replyOptionsFormProvider: ReplyOptionsFormProvider,
   replyOptionsView:         ReplyOptionsView
-)(using ec: ExecutionContext)
+)(using hc: HeaderCarrier, ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {

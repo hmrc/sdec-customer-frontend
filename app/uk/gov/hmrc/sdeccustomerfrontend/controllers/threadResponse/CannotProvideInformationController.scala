@@ -19,6 +19,7 @@ package uk.gov.hmrc.sdeccustomerfrontend.controllers.threadResponse
 import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
+import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.routes
@@ -30,11 +31,11 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class CannotProvideInformationController @Inject() (
-  val controllerComponents: MessagesControllerComponents,
-  identifyExternalUser:     IdentifyExternalUser,
-  formProvider:             CannotProvideInformationFormProvider,
-  view:                     CannotProvideInformationView
-)(using ec: ExecutionContext)
+  val controllerComponents:     MessagesControllerComponents,
+  identifyExternalUser:         IdentifyExternalUser,
+  formProvider:                 CannotProvideInformationFormProvider,
+  cannotProvideInformationView: CannotProvideInformationView
+)(using hc: HeaderCarrier, ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
@@ -45,7 +46,7 @@ class CannotProvideInformationController @Inject() (
     identifyExternalUser { request =>
       given Request[AnyContent] = request
 
-      Ok(view(form, mode))
+      Ok(cannotProvideInformationView(form, mode))
     }
 
   def onContinue(mode: Mode): Action[AnyContent] =
@@ -55,7 +56,7 @@ class CannotProvideInformationController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => BadRequest(view(formWithErrors, mode)),
+          formWithErrors => BadRequest(cannotProvideInformationView(formWithErrors, mode)),
           _ => Redirect(routes.CheckYourAnswersController.onPageLoad())
         )
     }

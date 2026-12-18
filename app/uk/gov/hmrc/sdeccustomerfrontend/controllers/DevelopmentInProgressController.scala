@@ -18,6 +18,7 @@ package uk.gov.hmrc.sdeccustomerfrontend.controllers
 
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
+import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.DevelopmentInProgressView
@@ -28,7 +29,7 @@ class DevelopmentInProgressController @Inject() (
   val controllerComponents:  MessagesControllerComponents,
   identifyExternalUser:      IdentifyExternalUser,
   developmentInProgressView: DevelopmentInProgressView
-) extends FrontendBaseController
+)extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(): Action[AnyContent] = identifyExternalUser { request =>

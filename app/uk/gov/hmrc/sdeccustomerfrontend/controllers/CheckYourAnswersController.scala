@@ -18,7 +18,8 @@ package uk.gov.hmrc.sdeccustomerfrontend.controllers
 
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
-import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.http.HeaderCarrier
+import uk.gov.hmrc.play.bootstrap.frontend.controller.{FrontendBaseController, FrontendHeaderCarrierProvider}
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.forms.CheckYourAnswersFormProvider
 import uk.gov.hmrc.sdeccustomerfrontend.models.ReplyDetails
@@ -29,13 +30,14 @@ import uk.gov.hmrc.sdeccustomerfrontend.views.html.CheckYourAnswersView
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class CheckYourAnswersController @Inject() (
-  val controllerComponents:     MessagesControllerComponents,
-  identifyExternalUser:         IdentifyExternalUser,
-  checkYourAnswersFormProvider: CheckYourAnswersFormProvider,
-  checkYourAnswersView:         CheckYourAnswersView
-)(using ec: ExecutionContext)
-    extends FrontendBaseController
+class CheckYourAnswersController @Inject()(
+                                            val controllerComponents: MessagesControllerComponents,
+                                            identifyExternalUser: IdentifyExternalUser,
+                                            checkYourAnswersFormProvider: CheckYourAnswersFormProvider,
+                                            checkYourAnswersView: CheckYourAnswersView
+                                          )(using hc: HeaderCarrier, ec: ExecutionContext)
+  extends FrontendBaseController
+    with FrontendHeaderCarrierProvider
     with I18nSupport {
 
   private val checkYourAnswersForm = checkYourAnswersFormProvider()
@@ -50,6 +52,7 @@ class CheckYourAnswersController @Inject() (
   def onPageLoad: Action[AnyContent] =
     identifyExternalUser { request =>
       given Request[AnyContent] = request
+
       Ok(
         checkYourAnswersView(
           checkYourAnswersForm,
@@ -61,6 +64,7 @@ class CheckYourAnswersController @Inject() (
   def onSubmit: Action[AnyContent] =
     identifyExternalUser.async { request =>
       given Request[AnyContent] = request
+
       checkYourAnswersForm
         .bindFromRequest()
         .fold(

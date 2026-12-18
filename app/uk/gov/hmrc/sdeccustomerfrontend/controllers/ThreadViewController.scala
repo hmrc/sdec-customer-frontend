@@ -18,6 +18,7 @@ package uk.gov.hmrc.sdeccustomerfrontend.controllers
 
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
+import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.services.ThreadServiceAlgebra
@@ -31,7 +32,7 @@ class ThreadViewController @Inject() (
   identifyExternalUser:     IdentifyExternalUser,
   threadService:            ThreadServiceAlgebra,
   threadView:               ThreadView
-)(using ec: ExecutionContext)
+)(using hc: HeaderCarrier, ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
