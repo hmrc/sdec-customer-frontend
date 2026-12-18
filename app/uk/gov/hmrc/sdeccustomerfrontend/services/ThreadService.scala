@@ -26,14 +26,18 @@ import scala.concurrent.Future
 @Singleton
 class ThreadService @Inject() () extends ThreadServiceAlgebra {
 
+  private val RequestOnlyThreadReference: String = "REQ12345678900"
+  private val SendOnlyThreadReference:    String = "SEN12345678900"
+
   // TODO: replace with a call to the backend once the connector is wired in
   override def getThread(threadId: String)(using HeaderCarrier): Future[Thread] =
     Future.successful(dummyThread(threadId))
 
+  @deprecated("Temporary dummy data until the backend is wired in")
   private def dummyThread(threadId: String): Thread = {
     val sent = LocalDateTime.now().minusDays(5)
 
-    Thread(
+    val thread = Thread(
       id = threadId,
       status = ThreadStatus.Active,
       createdTimeStamp = sent,
@@ -63,5 +67,11 @@ class ThreadService @Inject() () extends ThreadServiceAlgebra {
         attachments = Seq(Attachment("Proof of Address Guidance Sheet.docx"))
       )
     )
+
+    threadId match {
+      case RequestOnlyThreadReference => thread.copy(threadDetails = thread.threadDetails.copy(attachments = Seq.empty))
+      case SendOnlyThreadReference => thread.copy(threadDetails = thread.threadDetails.copy(requestedFiles = Seq.empty))
+      case _                       => thread
+    }
   }
 }

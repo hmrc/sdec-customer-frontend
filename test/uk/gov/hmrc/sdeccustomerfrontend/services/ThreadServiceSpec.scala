@@ -53,5 +53,26 @@ class ThreadServiceSpec extends AnyWordSpec with Matchers with ScalaFutures {
       details.message.trim   must not be empty
       details.attachments    must not be empty
     }
+
+    "return requested files and attachments for ABC12345123412" in {
+      val details = service.getThread("ABC12345123412").futureValue.threadDetails
+
+      details.requestedFiles must not be empty
+      details.attachments    must not be empty
+    }
+
+    "return only requested files for REQ12345678900" in {
+      val details = service.getThread("REQ12345678900").futureValue.threadDetails
+
+      details.requestedFiles must not be empty
+      details.attachments mustBe empty
+    }
+
+    "return only attachments for SEN12345678900" in {
+      val details = service.getThread("SEN12345678900").futureValue.threadDetails
+
+      details.requestedFiles mustBe empty
+      details.attachments must not be empty
+    }
   }
 }

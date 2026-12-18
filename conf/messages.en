@@ -40,6 +40,8 @@ label.hmrc_is_waiting_for_your_reply = HMRC is waiting for your reply.
 label.this_thread_is_closed_ = This thread is closed. You can still view it, but you cannot reply.
 label.this_thread_has_been_archived = This thread has been archived.
 label.files_sent_and_reply_requested = File(s) sent and reply requested
+label.files_requested = File(s) requested
+label.files_sent = File(s) sent
 label.you_must_provide_the_following_by_ = You must provide the following by {0}
 label.if_you_cannot_provide_any_or_all_of_the_files_requested_ = If you cannot provide any or all of the file(s) requested, press Reply and select the option which applies to you.
 label.attachments = Attachments
@@ -64,7 +66,6 @@ label.no_i_cannot_provide_any_of_the_information = No, I cannot provide any of t
 
 label.select_an_option_to_reply = Select an option to reply
 
-
 label.reply_sent = Reply sent
 label.what_happens_next = What happens next
 label.you_have_been_sent_a_confirmation_email = You have been sent a confirmation email.
@@ -73,8 +74,6 @@ label.you_can_view_your_reply = You can view your reply
 label.in_the_thread = in the thread.
 label.what_did_you_think_of_this_service = What did you think of this service?
 label.takes_30_seconds = (takes 30 seconds)
-
-
 
 label.check_your_answers = Check your answers
 label.use_this_section_to_make_any_changes_to_your_reply_before_sending_it = Use this section to make any changes to your reply before sending it.

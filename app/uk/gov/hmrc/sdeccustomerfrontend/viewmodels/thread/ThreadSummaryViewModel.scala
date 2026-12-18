@@ -54,11 +54,18 @@ object ThreadSummaryViewModel {
     }
 
   def canReply(thread: Thread): Boolean =
-    thread.status == ThreadStatus.Active
+    thread.status == ThreadStatus.Active && thread.threadDetails.requestedFiles.nonEmpty
+
+  def showInset(thread: Thread): Boolean =
+    thread.status != ThreadStatus.Active || canReply(thread)
 
   def messageTitleKey(thread: Thread): String =
-    if thread.threadDetails.requestedFiles.nonEmpty then "label.files_sent_and_reply_requested"
-    else "label.message_sent"
+    (thread.threadDetails.requestedFiles.nonEmpty, thread.threadDetails.attachments.nonEmpty) match {
+      case (true, true)   => "label.files_sent_and_reply_requested"
+      case (true, false)  => "label.files_requested"
+      case (false, true)  => "label.files_sent"
+      case (false, false) => "label.message_sent"
+    }
 
   def requestedFilesIntro(thread: Thread)(using messages: Messages): Html =
     Html(
@@ -67,4 +74,5 @@ object ThreadSummaryViewModel {
         s"<strong>${thread.threadDetails.responseDate.toDateFormat}</strong>"
       )
     )
+
 }
