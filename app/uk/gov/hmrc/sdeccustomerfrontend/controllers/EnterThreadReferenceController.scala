@@ -39,7 +39,7 @@ class EnterThreadReferenceController @Inject() (
   threadReferenceFormProvider: ThreadReferenceFormProvider,
   threadAccessService:         ThreadAccessServiceAlgebra,
   enterThreadReferenceView:    EnterThreadReferenceView
-)(using hc: HeaderCarrier, ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
@@ -47,13 +47,14 @@ class EnterThreadReferenceController @Inject() (
   private val form: Form[ThreadReferenceForm] = threadReferenceFormProvider()
 
   def onPageLoad(mode: Mode, threadReferenceForm: Form[ThreadReferenceForm] = form): Action[AnyContent] =
-    identifyExternalUser { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
-      Ok(enterThreadReferenceView(threadReferenceForm, mode))
+
+      Future.successful(Ok(enterThreadReferenceView(threadReferenceForm, mode)))
     }
 
   def onContinue(mode: Mode): Action[AnyContent] =
-    identifyExternalUser.async { request =>
+    identifyExternalUser.authoriseExternalUser { (externalUser, request) =>
       given Request[AnyContent] = request
 
       val boundForm = threadReferenceFormProvider().bindFromRequest()
@@ -64,7 +65,7 @@ class EnterThreadReferenceController @Inject() (
           threadAccessService
             .requestAccess(
               threadReference = threadReferenceForm.threadReference,
-              user = request.externalUser
+              user = externalUser
             )
             .map {
               case ThreadAccessResult.Found =>

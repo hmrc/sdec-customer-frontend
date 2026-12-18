@@ -20,10 +20,12 @@ import com.google.inject.Inject
 import play.api.Logging
 import play.api.mvc.*
 import play.api.mvc.Results.*
+import play.api.mvc.request.{Cell, RequestAttrKey}
 import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals
 import uk.gov.hmrc.auth.core.retrieve.~
 import uk.gov.hmrc.http.HeaderCarrier
+import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendHeaderCarrierProvider
 import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import uk.gov.hmrc.sdeccustomerfrontend.config.FrontendAppConfig
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.routes
@@ -32,26 +34,29 @@ import uk.gov.hmrc.sdeccustomerfrontend.models.{CustomerIdentifier, ExternalUser
 
 import scala.concurrent.{ExecutionContext, Future}
 
-trait IdentifyExternalUser
-  extends ActionBuilder[ExternalUserRequest, AnyContent]
-    with ActionFunction[Request, ExternalUserRequest]
+trait IdentifyExternalUser {
+  def authoriseExternalUser(
+    action: (ExternalUser, Request[AnyContent]) => Future[Result]
+  ): Action[AnyContent]
+}
 
-class IdentifyExternalUserAction @Inject()(
-                                            override val authConnector: AuthConnector,
-                                            config: FrontendAppConfig,
-                                            actionBuilder: DefaultActionBuilder,
-                                            val parser: BodyParsers.Default
-                                          )(using ec: ExecutionContext)
-  extends IdentifyExternalUser
+class IdentifyExternalUserAction @Inject() (
+  override val authConnector: AuthConnector,
+  config:                     FrontendAppConfig,
+  actionBuilder:              DefaultActionBuilder,
+  val parser:                 BodyParsers.Default
+)(using ec: ExecutionContext)
+    extends IdentifyExternalUser
+    with FrontendHeaderCarrierProvider
     with AuthorisedFunctions
     with Logging {
 
-  override protected def executionContext: ExecutionContext = ec
-
-  override def invokeBlock[A](
-                               block: ExternalUserRequest[A] => Future[Result]
-                             )(using hc: HeaderCarrier): Future[Result] = {
+  override def authoriseExternalUser(
+    action: (ExternalUser, Request[AnyContent]) => Future[Result]
+  ): Action[AnyContent] =
     actionBuilder.async { request =>
+      given Request[AnyContent] = request
+
       authorised()
         .retrieve(
           Retrievals.credentials and
@@ -76,8 +81,8 @@ class IdentifyExternalUserAction @Inject()(
             }
 
           maybeIdentity
-            .map { id =>
-              val user = ExternalUser(
+            .map(id =>
+              ExternalUser(
                 id = id,
                 name = name,
                 email = email,
@@ -86,18 +91,25 @@ class IdentifyExternalUserAction @Inject()(
                 affinityGroup = affinityGroup,
                 confidenceLevel = confidenceLevel
               )
-              block(ExternalUserRequest(request, user))
-            }
-            .getOrElse(
-              Future.successful(Redirect(routes.UnauthorisedController.onPageLoad()))
             )
+            .fold {
+              Future.successful(Redirect(routes.UnauthorisedController.onPageLoad()))
+            } { user =>
+              action(user, withUserName(request, user))
+            }
         }
-        .recover {
+        .recoverWith {
           case _: NoActiveSession =>
-            Redirect(config.loginUrl, Map("continue" -> Seq(config.loginContinueUrl)))
+            Future.successful(Redirect(config.loginUrl, Map("continue" -> Seq(config.loginContinueUrl))))
           case _: AuthorisationException =>
-            Redirect(routes.UnauthorisedController.onPageLoad())
+            Future.successful(Redirect(routes.UnauthorisedController.onPageLoad()))
         }
     }
-  }
+
+  private def withUserName(request: Request[AnyContent], user: ExternalUser): Request[AnyContent] =
+    request.addAttr(
+      RequestAttrKey.Session,
+      Cell(request.session + ("userName" -> user.name.flatMap(_.name).getOrElse("No Name")))
+    )
+
 }

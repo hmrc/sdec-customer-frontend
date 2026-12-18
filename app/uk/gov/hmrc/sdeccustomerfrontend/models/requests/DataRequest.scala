@@ -20,13 +20,13 @@ import play.api.mvc.{Request, WrappedRequest}
 import uk.gov.hmrc.sdeccustomerfrontend.models.UserAnswers
 
 final case class DataRequest[A](
-  request:     ExternalUserRequest[A],
+  request:     Request[A],
   userId:      String,
   userAnswers: UserAnswers
 ) extends WrappedRequest[A](request)
 
 final case class OptionalDataRequest[A](
-  request:     ExternalUserRequest[A],
+  request:     Request[A],
   userId:      String,
   userAnswers: Option[UserAnswers]
 ) extends WrappedRequest[A](request)

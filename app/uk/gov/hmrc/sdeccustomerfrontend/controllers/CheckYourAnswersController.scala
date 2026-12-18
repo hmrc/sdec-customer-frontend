@@ -30,13 +30,13 @@ import uk.gov.hmrc.sdeccustomerfrontend.views.html.CheckYourAnswersView
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class CheckYourAnswersController @Inject()(
-                                            val controllerComponents: MessagesControllerComponents,
-                                            identifyExternalUser: IdentifyExternalUser,
-                                            checkYourAnswersFormProvider: CheckYourAnswersFormProvider,
-                                            checkYourAnswersView: CheckYourAnswersView
-                                          )(using hc: HeaderCarrier, ec: ExecutionContext)
-  extends FrontendBaseController
+class CheckYourAnswersController @Inject() (
+  val controllerComponents:     MessagesControllerComponents,
+  identifyExternalUser:         IdentifyExternalUser,
+  checkYourAnswersFormProvider: CheckYourAnswersFormProvider,
+  checkYourAnswersView:         CheckYourAnswersView
+)(using ec: ExecutionContext)
+    extends FrontendBaseController
     with FrontendHeaderCarrierProvider
     with I18nSupport {
 
@@ -50,19 +50,21 @@ class CheckYourAnswersController @Inject()(
     )
 
   def onPageLoad: Action[AnyContent] =
-    identifyExternalUser { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
 
-      Ok(
-        checkYourAnswersView(
-          checkYourAnswersForm,
-          SummaryListViewModel(ReplyDetailsSummary.rows(replyDetailsNoFiles))
+      Future.successful(
+        Ok(
+          checkYourAnswersView(
+            checkYourAnswersForm,
+            SummaryListViewModel(ReplyDetailsSummary.rows(replyDetailsNoFiles))
+          )
         )
       )
     }
 
   def onSubmit: Action[AnyContent] =
-    identifyExternalUser.async { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
 
       checkYourAnswersForm

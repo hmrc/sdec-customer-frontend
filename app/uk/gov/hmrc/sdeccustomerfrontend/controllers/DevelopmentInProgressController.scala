@@ -24,16 +24,18 @@ import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.DevelopmentInProgressView
 
 import javax.inject.Inject
+import scala.concurrent.Future
 
 class DevelopmentInProgressController @Inject() (
   val controllerComponents:  MessagesControllerComponents,
   identifyExternalUser:      IdentifyExternalUser,
   developmentInProgressView: DevelopmentInProgressView
-)extends FrontendBaseController
+) extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = identifyExternalUser { request =>
+  def onPageLoad(): Action[AnyContent] = identifyExternalUser.authoriseExternalUser { (_, request) =>
     given Request[AnyContent] = request
-    Ok(developmentInProgressView())
+
+    Future.successful(Ok(developmentInProgressView()))
   }
 }

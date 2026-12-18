@@ -25,22 +25,26 @@ import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ReplySentConfirmationView
 
 import javax.inject.Inject
+import scala.concurrent.Future
 
 class ReplySentConfirmationController @Inject() (
   val controllerComponents:  MessagesControllerComponents,
   identifyExternalUser:      IdentifyExternalUser,
   replySentConfirmationView: ReplySentConfirmationView
-)(using hc: HeaderCarrier) extends FrontendBaseController
+) extends FrontendBaseController
     with I18nSupport
     with Logging {
 
   def onPageLoad: Action[AnyContent] =
-    identifyExternalUser { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
-      Ok(
-        replySentConfirmationView(
-          threadUrl = routes.DevelopmentInProgressController.onPageLoad().url,
-          feedbackUrl = routes.DevelopmentInProgressController.onPageLoad().url
+
+      Future.successful(
+        Ok(
+          replySentConfirmationView(
+            threadUrl = routes.DevelopmentInProgressController.onPageLoad().url,
+            feedbackUrl = routes.DevelopmentInProgressController.onPageLoad().url
+          )
         )
       )
     }

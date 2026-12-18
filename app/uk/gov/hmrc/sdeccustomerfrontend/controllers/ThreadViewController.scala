@@ -32,12 +32,12 @@ class ThreadViewController @Inject() (
   identifyExternalUser:     IdentifyExternalUser,
   threadService:            ThreadServiceAlgebra,
   threadView:               ThreadView
-)(using hc: HeaderCarrier, ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(threadId: String): Action[AnyContent] =
-    identifyExternalUser.async { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
 
       threadService

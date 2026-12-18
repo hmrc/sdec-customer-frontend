@@ -22,6 +22,7 @@ import play.api.mvc.*
 import play.api.test.Injecting
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ExternalUserFixtures
+import uk.gov.hmrc.sdeccustomerfrontend.models.ExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.models.requests.ExternalUserRequest
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -32,19 +33,17 @@ trait ControllerSpecBase extends PlaySpec with GuiceOneAppPerSuite with Injectin
     inject[MessagesControllerComponents]
 
   protected lazy val fakeIdentifyExternalUser: IdentifyExternalUser = {
-    val bodyParser = inject[BodyParsers.Default]
-    val ec         = inject[ExecutionContext]
+    val bodyParser    = inject[BodyParsers.Default]
+    val actionBuilder = inject[DefaultActionBuilder]
+    val ec            = inject[ExecutionContext]
 
     new IdentifyExternalUser {
-      override def parser: BodyParser[AnyContent] = bodyParser
+      override def authoriseExternalUser(
+        action: (ExternalUser, Request[AnyContent]) => Future[Result]
+      ): Action[AnyContent] = actionBuilder.async { request =>
+        action(ExternalUserFixtures.externalUser, request)
 
-      override protected def executionContext: ExecutionContext = ec
-
-      override def invokeBlock[A](
-        request: Request[A],
-        block:   ExternalUserRequest[A] => Future[Result]
-      ): Future[Result] =
-        block(ExternalUserRequest(request, ExternalUserFixtures.externalUser))
+      }
     }
   }
 }

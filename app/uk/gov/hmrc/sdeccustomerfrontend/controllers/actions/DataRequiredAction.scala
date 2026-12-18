@@ -20,6 +20,7 @@ import jakarta.inject.Inject
 import play.api.mvc.Results.Redirect
 import play.api.mvc.{ActionRefiner, Result}
 import uk.gov.hmrc.sdeccustomerfrontend.models.requests.{DataRequest, OptionalDataRequest}
+import uk.gov.hmrc.sdeccustomerfrontend.controllers.routes
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -38,7 +39,7 @@ class DataRequiredActionImpl @Inject() ()(using
       case Some(data) =>
         Future.successful(Right(DataRequest(request.request, request.userId, data)))
       case None =>
-        Future.successful(Left(Redirect(routes.JourneyRecoveryController.onPageLoad())))
+        Future.successful(Left(Redirect(routes.DevelopmentInProgressController.onPageLoad())))
     }
 
 }

@@ -37,7 +37,7 @@ class ReplyOptionsController @Inject() (
   identifyExternalUser:     IdentifyExternalUser,
   replyOptionsFormProvider: ReplyOptionsFormProvider,
   replyOptionsView:         ReplyOptionsView
-)(using hc: HeaderCarrier, ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
@@ -45,15 +45,18 @@ class ReplyOptionsController @Inject() (
   private val replyOptionsForm: Form[ReplyOption] = replyOptionsFormProvider()
 
   def onPageLoad: Action[AnyContent] =
-    identifyExternalUser { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
-      Ok(replyOptionsView(replyOptionsForm))
+
+      Future.successful(Ok(replyOptionsView(replyOptionsForm)))
     }
 
   def onSubmit: Action[AnyContent] =
-    identifyExternalUser.async { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       logger.info(s"Handling Reply Option Submission")
+
       given Request[AnyContent] = request
+
       replyOptionsForm
         .bindFromRequest()
         .fold(
