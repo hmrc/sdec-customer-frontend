@@ -30,19 +30,21 @@
 
   <h1 class="govuk-heading-l">@ThreadSummaryViewModel.nameOrUnavailable(thread)</h1>
 
-  @govukInsetText(InsetText(
-    content = Text(messages(ThreadSummaryViewModel.insetKey(thread))),
-    attributes = Map("role" -> "status", "aria-live" -> "polite", "aria-atomic" -> "true")
-  ))
+  @if(ThreadSummaryViewModel.showInset(thread)) {
+    @govukInsetText(InsetText(
+      content = Text(messages(ThreadSummaryViewModel.insetKey(thread))),
+      attributes = Map("role" -> "status", "aria-live" -> "polite", "aria-atomic" -> "true")
+    ))
+  }
 
   <h2 class="govuk-heading-m">@messages("label.timeline")</h2>
 
   <ol class="hmrc-timeline">
     <li class="hmrc-timeline__event">
-      <h2 class="hmrc-timeline__event-title">
+      <h3 class="hmrc-timeline__event-title">
         @messages(ThreadSummaryViewModel.messageTitleKey(thread))
         <span class="govuk-!-font-size-19 govuk-!-font-weight-regular">@messages("label.by_hmrc")</span>
-      </h2>
+      </h3>
 
       <time class="hmrc-timeline__event-meta" datetime="@thread.createdTimeStamp.toString">
         @ThreadSummaryViewModel.formatDateTime(thread.createdTimeStamp)
@@ -54,7 +56,7 @@
             <p class="govuk-body">@ThreadSummaryViewModel.requestedFilesIntro(thread)</p>
             <ul class="govuk-list govuk-list--bullet">
               @for(file <- thread.threadDetails.requestedFiles) {
-                <li>@file</li>
+                <li><strong>@file</strong></li>
               }
             </ul>
             <p class="govuk-body">@messages("label.if_you_cannot_provide_any_or_all_of_the_files_requested_")</p>
@@ -66,7 +68,7 @@
         }
 
         @if(thread.threadDetails.attachments.nonEmpty) {
-          <h3 class="govuk-heading-s">@messages("label.attachments")</h3>
+          <h4 class="govuk-heading-s">@messages("label.attachments")</h4>
           <ul class="govuk-list">
             @for(attachment <- thread.threadDetails.attachments) {
               <li>

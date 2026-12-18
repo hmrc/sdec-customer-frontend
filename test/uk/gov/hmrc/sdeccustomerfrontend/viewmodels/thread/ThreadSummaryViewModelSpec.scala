@@ -72,23 +72,52 @@ class ThreadSummaryViewModelSpec extends ViewSpecBase {
       }
   }
 
-  "canReply" must {
-    "be true only for an Active thread" in {
-      ThreadSummaryViewModel.canReply(threadWith(status = ThreadStatus.Active)) mustBe true
+  "showInset" must {
+    "be false for an Active thread that requests no files" in {
+      ThreadSummaryViewModel.showInset(threadWith(requestedFiles = Seq.empty)) mustBe false
+    }
 
+    "be true for an Active thread that requests files" in {
+      ThreadSummaryViewModel.showInset(threadWith()) mustBe true
+    }
+
+    "be true for a thread that is not Active" in
+      Seq(ThreadStatus.Draft, ThreadStatus.Closed, ThreadStatus.Archived).foreach { status =>
+        ThreadSummaryViewModel.showInset(threadWith(status = status, requestedFiles = Seq.empty)) mustBe true
+      }
+  }
+
+  "canReply" must {
+    "be true for an Active thread that requests files" in {
+      ThreadSummaryViewModel.canReply(threadWith()) mustBe true
+    }
+
+    "be false for an Active thread that requests no files" in {
+      ThreadSummaryViewModel.canReply(threadWith(requestedFiles = Seq.empty)) mustBe false
+    }
+
+    "be false for a thread that is not Active" in
       Seq(ThreadStatus.Draft, ThreadStatus.Closed, ThreadStatus.Archived).foreach { status =>
         ThreadSummaryViewModel.canReply(threadWith(status = status)) mustBe false
       }
-    }
   }
 
   "messageTitleKey" must {
-    "be 'files sent and reply requested' when files are requested" in {
+    "be 'files sent and reply requested' when files are sent and reply requested" in {
       ThreadSummaryViewModel.messageTitleKey(threadWith()) mustBe "label.files_sent_and_reply_requested"
     }
 
-    "be 'message sent' when no files are requested" in {
-      ThreadSummaryViewModel.messageTitleKey(threadWith(requestedFiles = Seq.empty)) mustBe "label.message_sent"
+    "be 'files requested' when files are only requested" in {
+      ThreadSummaryViewModel.messageTitleKey(threadWith(attachments = Seq.empty)) mustBe "label.files_requested"
+    }
+
+    "be 'files sent' when files are only sent" in {
+      ThreadSummaryViewModel.messageTitleKey(threadWith(requestedFiles = Seq.empty)) mustBe "label.files_sent"
+    }
+
+    "be 'message sent' when there are no files" in {
+      val thread = threadWith(requestedFiles = Seq.empty, attachments = Seq.empty)
+      ThreadSummaryViewModel.messageTitleKey(thread) mustBe "label.message_sent"
     }
   }
 
@@ -104,4 +133,5 @@ class ThreadSummaryViewModelSpec extends ViewSpecBase {
         "You must provide the following by <strong>27 October 2026</strong>"
     }
   }
+
 }
