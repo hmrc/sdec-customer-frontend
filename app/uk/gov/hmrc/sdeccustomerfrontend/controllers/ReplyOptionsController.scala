@@ -26,20 +26,23 @@ import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.{DataRetrievalAction
 import uk.gov.hmrc.sdeccustomerfrontend.forms.ReplyOptionsFormProvider
 import uk.gov.hmrc.sdeccustomerfrontend.models.requests.IdentifierRequest.identifierRequest
 import uk.gov.hmrc.sdeccustomerfrontend.models.{ReplyOption, ReplyOptions, UserAnswers}
+import uk.gov.hmrc.sdeccustomerfrontend.pages.ReplyOptionsPage
+import uk.gov.hmrc.sdeccustomerfrontend.repositories.SessionRepositoryAlgebra
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ReplyOptionsView
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class ReplyOptionsController @Inject()(
-                                        val controllerComponents: MessagesControllerComponents,
-                                        identifyExternalUser: IdentifyExternalUser,
-                                        replyOptionsFormProvider: ReplyOptionsFormProvider,
-                                        dataRetrievalAction: DataRetrievalAction,
-                                        replyOptionsView: ReplyOptionsView
-                                      )(using ec: ExecutionContext)
-  extends FrontendBaseController
+class ReplyOptionsController @Inject() (
+  val controllerComponents: MessagesControllerComponents,
+  identifyExternalUser:     IdentifyExternalUser,
+  replyOptionsFormProvider: ReplyOptionsFormProvider,
+  dataRetrievalAction:      DataRetrievalAction,
+  sessionRepository:        SessionRepositoryAlgebra,
+  replyOptionsView:         ReplyOptionsView
+)(using ec: ExecutionContext)
+    extends FrontendBaseController
     with I18nSupport
     with Logging {
 
@@ -60,7 +63,6 @@ class ReplyOptionsController @Inject()(
 
       val idRequest = identifierRequest(externalUser, request)
 
-
       replyOptionsForm
         .bindFromRequest()
         .fold(
@@ -68,20 +70,18 @@ class ReplyOptionsController @Inject()(
             Future.successful(
               BadRequest(replyOptionsView(formWithErrors))
             ),
-          replyOptionsForm =>
+          replyOption =>
             for {
               optionalDataRequest <- dataRetrievalAction.retrieve(idRequest)
               userAnswers = optionalDataRequest.userAnswers.getOrElse(UserAnswers(idRequest.userId))
-              updatedUserAnswers <- Future.fromTry(userAnswers.set(RecipientDetailsPage, recipient))
-              _ <- sessionRepository.set(updatedUserAnswers)
-            } yield Redirect(routes.ThreadTypeController.onPageLoad())
-
-            replyOptionsForm.options match {
+              updatedUserAnswers <- Future.fromTry(userAnswers.set(ReplyOptionsPage, replyOption))
+              _                  <- sessionRepository.set(updatedUserAnswers)
+            } yield replyOption.options match {
               case ReplyOptions.All | ReplyOptions.Partial =>
                 // TODO: replace with correct destinations once pages are created
-                Future.successful(Redirect(routes.DevelopmentInProgressController.onPageLoad()))
+                Redirect(routes.DevelopmentInProgressController.onPageLoad())
               case ReplyOptions.Nothing =>
-                Future.successful(Redirect(threadResponse.routes.CannotProvideInformationController.onPageLoad()))
+                Redirect(threadResponse.routes.CannotProvideInformationController.onPageLoad())
             }
         )
     }

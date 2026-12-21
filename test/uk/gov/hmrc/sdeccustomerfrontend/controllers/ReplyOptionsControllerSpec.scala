@@ -20,7 +20,10 @@ import org.jsoup.Jsoup
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
+import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.{DataRequiredAction, DataRetrievalAction}
 import uk.gov.hmrc.sdeccustomerfrontend.forms.ReplyOptionsFormProvider
+import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
+import uk.gov.hmrc.sdeccustomerfrontend.repositories.{SessionRepository, SessionRepositoryAlgebra}
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ReplyOptionsView
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -31,10 +34,14 @@ class ReplyOptionsControllerSpec extends ControllerSpecBase {
 
   private lazy val controller = new ReplyOptionsController(
     messagesControllerComponents,
-    fakeIdentifyExternalUser,
+    inject[TestIdentifyExternalUser],
     new ReplyOptionsFormProvider,
+    inject[DataRetrievalAction],
+    inject[SessionRepositoryAlgebra],
     inject[ReplyOptionsView]
-  )(using inject[ExecutionContext])
+  )(using
+    inject[ExecutionContext]
+  )
 
   private def getRequest = FakeRequest(GET, routes.ReplyOptionsController.onPageLoad().url)
 

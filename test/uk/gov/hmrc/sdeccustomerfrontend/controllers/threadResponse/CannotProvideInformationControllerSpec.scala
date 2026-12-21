@@ -21,6 +21,7 @@ import play.api.test.Helpers.*
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.routes
 import uk.gov.hmrc.sdeccustomerfrontend.forms.CannotProvideInformationFormProvider
+import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.models.*
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.threadResponse.CannotProvideInformationView
 
@@ -31,7 +32,7 @@ class CannotProvideInformationControllerSpec extends ControllerSpecBase {
   private lazy val controller =
     new CannotProvideInformationController(
       messagesControllerComponents,
-      fakeIdentifyExternalUser,
+      inject[TestIdentifyExternalUser],
       inject[CannotProvideInformationFormProvider],
       inject[CannotProvideInformationView]
     )(using inject[ExecutionContext])

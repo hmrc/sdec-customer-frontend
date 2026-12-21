@@ -21,6 +21,7 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
 import uk.gov.hmrc.sdeccustomerfrontend.forms.CheckYourAnswersFormProvider
+import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.CheckYourAnswersView
 
 import scala.concurrent.ExecutionContext
@@ -31,7 +32,7 @@ class CheckYourAnswersControllerSpec extends ControllerSpecBase {
 
   private lazy val controller = new CheckYourAnswersController(
     messagesControllerComponents,
-    fakeIdentifyExternalUser,
+    inject[TestIdentifyExternalUser],
     new CheckYourAnswersFormProvider,
     inject[CheckYourAnswersView]
   )(using inject[ExecutionContext])

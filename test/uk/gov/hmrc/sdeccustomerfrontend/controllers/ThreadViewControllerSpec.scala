@@ -22,6 +22,7 @@ import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
 import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ThreadFixtures.{threadId, threadWith}
+import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.models.thread.Thread
 import uk.gov.hmrc.sdeccustomerfrontend.services.ThreadServiceAlgebra
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ThreadView
@@ -32,7 +33,7 @@ class ThreadViewControllerSpec extends ControllerSpecBase {
 
   private lazy val controller = new ThreadViewController(
     messagesControllerComponents,
-    fakeIdentifyExternalUser,
+    inject[TestIdentifyExternalUser],
     new ThreadServiceAlgebra {
       override def getThread(threadId: String)(using HeaderCarrier): Future[Thread] =
         Future.successful(threadWith().copy(id = threadId))

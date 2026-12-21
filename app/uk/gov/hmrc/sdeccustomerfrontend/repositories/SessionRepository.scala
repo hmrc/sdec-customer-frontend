@@ -49,7 +49,8 @@ class SessionRepository @Inject() (
             .expireAfter(appConfig.cacheTtl, TimeUnit.SECONDS)
         )
       )
-    ) {
+    )
+    with SessionRepositoryAlgebra {
 
   given instantFormat: Format[Instant] = MongoJavatimeFormats.instantFormat
 

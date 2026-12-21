@@ -23,6 +23,7 @@ import play.api.test.Injecting
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ExternalUserFixtures
 import uk.gov.hmrc.sdeccustomerfrontend.models.ExternalUser
+import uk.gov.hmrc.sdeccustomerfrontend.models.requests.IdentifierRequest.identifierRequest
 import uk.gov.hmrc.sdeccustomerfrontend.models.requests.{DataRequest, ExternalUserRequest}
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -32,21 +33,4 @@ trait ControllerSpecBase extends PlaySpec with GuiceOneAppPerSuite with Injectin
   protected lazy val messagesControllerComponents: MessagesControllerComponents =
     inject[MessagesControllerComponents]
 
-  protected lazy val fakeIdentifyExternalUser: IdentifyExternalUser = {
-    val bodyParser    = inject[BodyParsers.Default]
-    val actionBuilder = inject[DefaultActionBuilder]
-    val ec            = inject[ExecutionContext]
-
-    new IdentifyExternalUser {
-      override def authoriseExternalUser(
-        action: (ExternalUser, Request[AnyContent]) => Future[Result]
-      ): Action[AnyContent] = actionBuilder.async { request =>
-        action(ExternalUserFixtures.externalUser, request)
-
-      }
-
-      override def authoriseExternalUserWithData(action: (ExternalUser, DataRequest[AnyContent]) => Future[Result])(using ec: ExecutionContext): Action[AnyContent] =
-
-    }
-  }
 }
