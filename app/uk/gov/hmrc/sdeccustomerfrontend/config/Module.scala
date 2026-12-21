@@ -18,7 +18,7 @@ package uk.gov.hmrc.sdeccustomerfrontend.config
 
 import play.api.inject.{Binding, Module as AppModule}
 import play.api.{Configuration, Environment}
-import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.{DataRequiredAction, DataRequiredActionImpl, DataRetrievalAction, DataRetrievalActionImpl, IdentifyExternalUser, IdentifyExternalUserAction}
+import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.*
 import uk.gov.hmrc.sdeccustomerfrontend.repositories.{SessionRepository, SessionRepositoryAlgebra}
 import uk.gov.hmrc.sdeccustomerfrontend.services.{ThreadAccessService, ThreadAccessServiceAlgebra, ThreadService, ThreadServiceAlgebra}
 

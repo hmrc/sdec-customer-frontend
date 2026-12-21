@@ -20,13 +20,6 @@ import org.scalatestplus.play.PlaySpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.mvc.*
 import play.api.test.Injecting
-import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
-import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ExternalUserFixtures
-import uk.gov.hmrc.sdeccustomerfrontend.models.ExternalUser
-import uk.gov.hmrc.sdeccustomerfrontend.models.requests.IdentifierRequest.identifierRequest
-import uk.gov.hmrc.sdeccustomerfrontend.models.requests.{DataRequest, ExternalUserRequest}
-
-import scala.concurrent.{ExecutionContext, Future}
 
 trait ControllerSpecBase extends PlaySpec with GuiceOneAppPerSuite with Injecting {
 

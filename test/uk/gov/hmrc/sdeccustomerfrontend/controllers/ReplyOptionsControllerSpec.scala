@@ -20,10 +20,10 @@ import org.jsoup.Jsoup
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
-import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.{DataRequiredAction, DataRetrievalAction}
+import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.DataRetrievalAction
 import uk.gov.hmrc.sdeccustomerfrontend.forms.ReplyOptionsFormProvider
 import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
-import uk.gov.hmrc.sdeccustomerfrontend.repositories.{SessionRepository, SessionRepositoryAlgebra}
+import uk.gov.hmrc.sdeccustomerfrontend.repositories.SessionRepositoryAlgebra
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ReplyOptionsView
 
 import scala.concurrent.{ExecutionContext, Future}
