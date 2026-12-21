@@ -24,12 +24,11 @@ import play.api.mvc.request.{Cell, RequestAttrKey}
 import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals
 import uk.gov.hmrc.auth.core.retrieve.~
-import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendHeaderCarrierProvider
-import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import uk.gov.hmrc.sdeccustomerfrontend.config.FrontendAppConfig
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.routes
-import uk.gov.hmrc.sdeccustomerfrontend.models.requests.ExternalUserRequest
+import uk.gov.hmrc.sdeccustomerfrontend.models.requests.IdentifierRequest.*
+import uk.gov.hmrc.sdeccustomerfrontend.models.requests.{DataRequest, IdentifierRequest}
 import uk.gov.hmrc.sdeccustomerfrontend.models.{CustomerIdentifier, ExternalUser, IdentityProvider}
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -38,12 +37,18 @@ trait IdentifyExternalUser {
   def authoriseExternalUser(
     action: (ExternalUser, Request[AnyContent]) => Future[Result]
   ): Action[AnyContent]
+
+  def authoriseExternalUserWithData(
+    action: (ExternalUser, DataRequest[AnyContent]) => Future[Result]
+  )(using ec: ExecutionContext): Action[AnyContent]
 }
 
 class IdentifyExternalUserAction @Inject() (
   override val authConnector: AuthConnector,
   config:                     FrontendAppConfig,
   actionBuilder:              DefaultActionBuilder,
+  dataRetrievalAction:        DataRetrievalAction,
+  dataRequiredAction:         DataRequiredAction,
   val parser:                 BodyParsers.Default
 )(using ec: ExecutionContext)
     extends IdentifyExternalUser
@@ -105,6 +110,20 @@ class IdentifyExternalUserAction @Inject() (
             Future.successful(Redirect(routes.UnauthorisedController.onPageLoad()))
         }
     }
+
+  final def authoriseExternalUserWithData(action: (ExternalUser, DataRequest[AnyContent]) => Future[Result])(using
+    ec: ExecutionContext
+  ): Action[AnyContent] = authoriseExternalUser { (externalUser, request) =>
+    val idRequest: IdentifierRequest[AnyContent] = identifierRequest(user = externalUser, request = request)
+    for {
+      optionalDataRequest <- dataRetrievalAction.retrieve(idRequest)
+      refinedRequest      <- dataRequiredAction.requireData(optionalDataRequest)
+      result              <- refinedRequest.fold(
+                  result => Future.successful(result),
+                  dataRequest => action(externalUser, dataRequest)
+                )
+    } yield result
+  }
 
   private def withUserName(request: Request[AnyContent], user: ExternalUser): Request[AnyContent] =
     request.addAttr(

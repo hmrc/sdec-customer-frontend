@@ -16,9 +16,23 @@
 
 package uk.gov.hmrc.sdeccustomerfrontend.models.requests
 
-import play.api.mvc.{Request, WrappedRequest}
+import play.api.mvc.{AnyContent, Request, WrappedRequest}
+import uk.gov.hmrc.sdeccustomerfrontend.models.ExternalUser
 
 final case class IdentifierRequest[A](
   request: Request[A],
   userId:  String
 ) extends WrappedRequest[A](request)
+
+object IdentifierRequest {
+
+  def identifierRequest(
+    user:    ExternalUser,
+    request: Request[AnyContent]
+  ): IdentifierRequest[AnyContent] =
+    IdentifierRequest(
+      request = request,
+      userId = user.id.providerId
+    )
+
+}

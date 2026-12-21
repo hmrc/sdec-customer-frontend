@@ -19,8 +19,8 @@ package uk.gov.hmrc.sdeccustomerfrontend.controllers.actions
 import jakarta.inject.Inject
 import play.api.mvc.Results.Redirect
 import play.api.mvc.{ActionRefiner, Result}
-import uk.gov.hmrc.sdeccustomerfrontend.models.requests.{DataRequest, OptionalDataRequest}
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.routes
+import uk.gov.hmrc.sdeccustomerfrontend.models.requests.{DataRequest, OptionalDataRequest}
 
 import scala.concurrent.{ExecutionContext, Future}
 

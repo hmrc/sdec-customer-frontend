@@ -21,24 +21,25 @@ import play.api.data.Form
 import play.api.i18n.I18nSupport
 import play.api.mvc.*
 import play.api.mvc.MessagesControllerComponents
-import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
+import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.{DataRetrievalAction, IdentifyExternalUser}
 import uk.gov.hmrc.sdeccustomerfrontend.forms.ReplyOptionsFormProvider
-import uk.gov.hmrc.sdeccustomerfrontend.models.{ReplyOption, ReplyOptions}
+import uk.gov.hmrc.sdeccustomerfrontend.models.requests.IdentifierRequest.identifierRequest
+import uk.gov.hmrc.sdeccustomerfrontend.models.{ReplyOption, ReplyOptions, UserAnswers}
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ReplyOptionsView
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class ReplyOptionsController @Inject() (
-  val controllerComponents: MessagesControllerComponents,
-  identifyExternalUser:     IdentifyExternalUser,
-  replyOptionsFormProvider: ReplyOptionsFormProvider,
-  replyOptionsView:         ReplyOptionsView
-)(using ec: ExecutionContext)
-    extends FrontendBaseController
+class ReplyOptionsController @Inject()(
+                                        val controllerComponents: MessagesControllerComponents,
+                                        identifyExternalUser: IdentifyExternalUser,
+                                        replyOptionsFormProvider: ReplyOptionsFormProvider,
+                                        dataRetrievalAction: DataRetrievalAction,
+                                        replyOptionsView: ReplyOptionsView
+                                      )(using ec: ExecutionContext)
+  extends FrontendBaseController
     with I18nSupport
     with Logging {
 
@@ -52,10 +53,13 @@ class ReplyOptionsController @Inject() (
     }
 
   def onSubmit: Action[AnyContent] =
-    identifyExternalUser.authoriseExternalUser { (_, request) =>
+    identifyExternalUser.authoriseExternalUser { (externalUser, request) =>
       logger.info(s"Handling Reply Option Submission")
 
       given Request[AnyContent] = request
+
+      val idRequest = identifierRequest(externalUser, request)
+
 
       replyOptionsForm
         .bindFromRequest()
@@ -65,6 +69,13 @@ class ReplyOptionsController @Inject() (
               BadRequest(replyOptionsView(formWithErrors))
             ),
           replyOptionsForm =>
+            for {
+              optionalDataRequest <- dataRetrievalAction.retrieve(idRequest)
+              userAnswers = optionalDataRequest.userAnswers.getOrElse(UserAnswers(idRequest.userId))
+              updatedUserAnswers <- Future.fromTry(userAnswers.set(RecipientDetailsPage, recipient))
+              _ <- sessionRepository.set(updatedUserAnswers)
+            } yield Redirect(routes.ThreadTypeController.onPageLoad())
+
             replyOptionsForm.options match {
               case ReplyOptions.All | ReplyOptions.Partial =>
                 // TODO: replace with correct destinations once pages are created

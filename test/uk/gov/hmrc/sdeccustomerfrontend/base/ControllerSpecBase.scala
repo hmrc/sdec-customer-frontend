@@ -23,7 +23,7 @@ import play.api.test.Injecting
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ExternalUserFixtures
 import uk.gov.hmrc.sdeccustomerfrontend.models.ExternalUser
-import uk.gov.hmrc.sdeccustomerfrontend.models.requests.ExternalUserRequest
+import uk.gov.hmrc.sdeccustomerfrontend.models.requests.{DataRequest, ExternalUserRequest}
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -44,6 +44,9 @@ trait ControllerSpecBase extends PlaySpec with GuiceOneAppPerSuite with Injectin
         action(ExternalUserFixtures.externalUser, request)
 
       }
+
+      override def authoriseExternalUserWithData(action: (ExternalUser, DataRequest[AnyContent]) => Future[Result])(using ec: ExecutionContext): Action[AnyContent] =
+
     }
   }
 }
