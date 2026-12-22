@@ -17,10 +17,16 @@
 package uk.gov.hmrc.sdeccustomerfrontend.controllers
 
 import org.jsoup.Jsoup
+import play.api.inject._
+import play.api.Application
+import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
+import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ExternalUserFixtures
 import uk.gov.hmrc.sdeccustomerfrontend.forms.CheckYourAnswersFormProvider
+import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
+import uk.gov.hmrc.sdeccustomerfrontend.models.ExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.CheckYourAnswersView
 
 import scala.concurrent.ExecutionContext
@@ -29,9 +35,15 @@ class CheckYourAnswersControllerSpec extends ControllerSpecBase {
 
   val pageTitle = "Check your answers"
 
+  val application: Application = new GuiceApplicationBuilder()
+    .overrides(
+      bind[ExternalUser].toInstance(ExternalUserFixtures.externalUser)
+    )
+    .build()
+
   private lazy val controller = new CheckYourAnswersController(
     messagesControllerComponents,
-    fakeIdentifyExternalUser,
+    inject[TestIdentifyExternalUser],
     new CheckYourAnswersFormProvider,
     inject[CheckYourAnswersView]
   )(using inject[ExecutionContext])

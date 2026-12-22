@@ -18,7 +18,8 @@ package uk.gov.hmrc.sdeccustomerfrontend.config
 
 import play.api.inject.{Binding, Module as AppModule}
 import play.api.{Configuration, Environment}
-import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.{IdentifyExternalUser, IdentifyExternalUserAction}
+import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.*
+import uk.gov.hmrc.sdeccustomerfrontend.repositories.{SessionRepository, SessionRepositoryAlgebra}
 import uk.gov.hmrc.sdeccustomerfrontend.services.{ThreadAccessService, ThreadAccessServiceAlgebra, ThreadService, ThreadServiceAlgebra}
 
 import java.time.Clock
@@ -30,7 +31,10 @@ class Module extends AppModule {
       bind[Clock].toInstance(Clock.systemDefaultZone),
       bind[IdentifyExternalUser].to[IdentifyExternalUserAction],
       bind[ThreadAccessServiceAlgebra].to[ThreadAccessService],
-      bind[ThreadServiceAlgebra].to[ThreadService]
+      bind[ThreadServiceAlgebra].to[ThreadService],
+      bind[DataRetrievalAction].to[DataRetrievalActionImpl],
+      bind[DataRequiredAction].to[DataRequiredActionImpl],
+      bind[SessionRepositoryAlgebra].to[SessionRepository]
     )
 
 }

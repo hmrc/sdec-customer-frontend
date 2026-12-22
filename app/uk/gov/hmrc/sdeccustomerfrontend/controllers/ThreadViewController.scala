@@ -36,7 +36,7 @@ class ThreadViewController @Inject() (
     with I18nSupport {
 
   def onPageLoad(threadId: String): Action[AnyContent] =
-    identifyExternalUser.async { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
 
       threadService

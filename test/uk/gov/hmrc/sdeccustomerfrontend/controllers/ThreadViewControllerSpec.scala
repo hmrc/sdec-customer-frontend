@@ -17,11 +17,17 @@
 package uk.gov.hmrc.sdeccustomerfrontend.controllers
 
 import org.jsoup.Jsoup
+import play.api.inject.*
+import play.api.Application
+import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
+import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ExternalUserFixtures
 import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ThreadFixtures.{threadId, threadWith}
+import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
+import uk.gov.hmrc.sdeccustomerfrontend.models.ExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.models.thread.Thread
 import uk.gov.hmrc.sdeccustomerfrontend.services.ThreadServiceAlgebra
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ThreadView
@@ -30,9 +36,15 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class ThreadViewControllerSpec extends ControllerSpecBase {
 
+  val application: Application = new GuiceApplicationBuilder()
+    .overrides(
+      bind[ExternalUser].toInstance(ExternalUserFixtures.externalUser)
+    )
+    .build()
+
   private lazy val controller = new ThreadViewController(
     messagesControllerComponents,
-    fakeIdentifyExternalUser,
+    inject[TestIdentifyExternalUser],
     new ThreadServiceAlgebra {
       override def getThread(threadId: String)(using HeaderCarrier): Future[Thread] =
         Future.successful(threadWith().copy(id = threadId))

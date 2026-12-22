@@ -16,11 +16,16 @@
 
 package uk.gov.hmrc.sdeccustomerfrontend.controllers.threadResponse
 
+import play.api
+import play.api.Application
+import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.routes
+import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ExternalUserFixtures
 import uk.gov.hmrc.sdeccustomerfrontend.forms.CannotProvideInformationFormProvider
+import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.models.*
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.threadResponse.CannotProvideInformationView
 
@@ -28,10 +33,16 @@ import scala.concurrent.ExecutionContext
 
 class CannotProvideInformationControllerSpec extends ControllerSpecBase {
 
+  val application: Application = new GuiceApplicationBuilder()
+    .overrides(
+      api.inject.bind[ExternalUser].toInstance(ExternalUserFixtures.externalUser)
+    )
+    .build()
+
   private lazy val controller =
     new CannotProvideInformationController(
       messagesControllerComponents,
-      fakeIdentifyExternalUser,
+      inject[TestIdentifyExternalUser],
       inject[CannotProvideInformationFormProvider],
       inject[CannotProvideInformationView]
     )(using inject[ExecutionContext])

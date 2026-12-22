@@ -27,13 +27,13 @@ import uk.gov.hmrc.sdeccustomerfrontend.models.Mode
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.threadResponse.CannotProvideInformationView
 
 import javax.inject.Inject
-import scala.concurrent.ExecutionContext
+import scala.concurrent.{ExecutionContext, Future}
 
 class CannotProvideInformationController @Inject() (
-  val controllerComponents: MessagesControllerComponents,
-  identifyExternalUser:     IdentifyExternalUser,
-  formProvider:             CannotProvideInformationFormProvider,
-  view:                     CannotProvideInformationView
+  val controllerComponents:     MessagesControllerComponents,
+  identifyExternalUser:         IdentifyExternalUser,
+  formProvider:                 CannotProvideInformationFormProvider,
+  cannotProvideInformationView: CannotProvideInformationView
 )(using ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
@@ -42,21 +42,21 @@ class CannotProvideInformationController @Inject() (
   private val form = formProvider()
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
-    identifyExternalUser { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
 
-      Ok(view(form, mode))
+      Future.successful(Ok(cannotProvideInformationView(form, mode)))
     }
 
   def onContinue(mode: Mode): Action[AnyContent] =
-    identifyExternalUser { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
 
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => BadRequest(view(formWithErrors, mode)),
-          _ => Redirect(routes.CheckYourAnswersController.onPageLoad())
+          formWithErrors => Future.successful(BadRequest(cannotProvideInformationView(formWithErrors, mode))),
+          _ => Future.successful(Redirect(routes.CheckYourAnswersController.onPageLoad()))
         )
     }
 }

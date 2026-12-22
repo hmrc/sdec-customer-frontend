@@ -18,7 +18,7 @@ package uk.gov.hmrc.sdeccustomerfrontend.controllers
 
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Request}
-import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
+import uk.gov.hmrc.play.bootstrap.frontend.controller.{FrontendBaseController, FrontendHeaderCarrierProvider}
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.IdentifyExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.forms.CheckYourAnswersFormProvider
 import uk.gov.hmrc.sdeccustomerfrontend.models.ReplyDetails
@@ -36,6 +36,7 @@ class CheckYourAnswersController @Inject() (
   checkYourAnswersView:         CheckYourAnswersView
 )(using ec: ExecutionContext)
     extends FrontendBaseController
+    with FrontendHeaderCarrierProvider
     with I18nSupport {
 
   private val checkYourAnswersForm = checkYourAnswersFormProvider()
@@ -48,19 +49,23 @@ class CheckYourAnswersController @Inject() (
     )
 
   def onPageLoad: Action[AnyContent] =
-    identifyExternalUser { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
-      Ok(
-        checkYourAnswersView(
-          checkYourAnswersForm,
-          SummaryListViewModel(ReplyDetailsSummary.rows(replyDetailsNoFiles))
+
+      Future.successful(
+        Ok(
+          checkYourAnswersView(
+            checkYourAnswersForm,
+            SummaryListViewModel(ReplyDetailsSummary.rows(replyDetailsNoFiles))
+          )
         )
       )
     }
 
   def onSubmit: Action[AnyContent] =
-    identifyExternalUser.async { request =>
+    identifyExternalUser.authoriseExternalUser { (_, request) =>
       given Request[AnyContent] = request
+
       checkYourAnswersForm
         .bindFromRequest()
         .fold(
