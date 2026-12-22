@@ -17,12 +17,17 @@
 package uk.gov.hmrc.sdeccustomerfrontend.controllers
 
 import org.jsoup.Jsoup
+import play.api.inject._
+import play.api.Application
+import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.sdeccustomerfrontend.base.ControllerSpecBase
 import uk.gov.hmrc.sdeccustomerfrontend.controllers.actions.DataRetrievalAction
+import uk.gov.hmrc.sdeccustomerfrontend.fixtures.ExternalUserFixtures
 import uk.gov.hmrc.sdeccustomerfrontend.forms.ReplyOptionsFormProvider
 import uk.gov.hmrc.sdeccustomerfrontend.infrastructure.TestIdentifyExternalUser
+import uk.gov.hmrc.sdeccustomerfrontend.models.ExternalUser
 import uk.gov.hmrc.sdeccustomerfrontend.repositories.SessionRepositoryAlgebra
 import uk.gov.hmrc.sdeccustomerfrontend.views.html.ReplyOptionsView
 
@@ -31,6 +36,12 @@ import scala.concurrent.{ExecutionContext, Future}
 class ReplyOptionsControllerSpec extends ControllerSpecBase {
 
   val pageTitle = "Can you provide the information HMRC has requested?"
+
+  val application: Application = new GuiceApplicationBuilder()
+    .overrides(
+      bind[ExternalUser].toInstance(ExternalUserFixtures.externalUser)
+    )
+    .build()
 
   private lazy val controller = new ReplyOptionsController(
     messagesControllerComponents,
